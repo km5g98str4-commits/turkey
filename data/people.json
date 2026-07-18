@@ -1,0 +1,6 @@
+[
+  { "id": "ziyad", "name": "زياد", "role": "Creator & Developer", "roleAr": "المهندس", "emoji": "👨‍💻", "photo": "assets/img/person-ziyad.jpg", "accent": "#E0A951" },
+  { "id": "amani", "name": "أماني", "role": "Traveler", "roleAr": "مسافرة", "emoji": "👩", "photo": "assets/img/person-amani.jpg", "accent": "#2E7D5B" },
+  { "id": "salma", "name": "سلمى", "role": "Traveler", "roleAr": "مسافرة", "emoji": "👩", "photo": "assets/img/person-salma.jpg", "accent": "#2E6E8E" },
+  { "id": "tamim", "name": "تميم", "role": "Traveler", "roleAr": "مسافر", "emoji": "👦", "photo": "assets/img/person-tamim.jpg", "accent": "#C24B3A" }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "outbound",
+    "label": "الرحلة الأولى",
+    "from": {
+      "city": "المدينة المنورة",
+      "code": "MED",
+      "lat": 24.5534,
+      "lng": 39.7051
+    },
+    "to": {
+      "city": "طرابزون",
+      "code": "TZX",
+      "lat": 40.995,
+      "lng": 39.7897
+    },
+    "date": "2026-08-06",
+    "depart": "05:00",
+    "arrive": "08:35",
+    "duration": "3h 35m",
+    "airline": "Pegasus",
+    "flightNo": "PC875",
+    "trackUrl": "https://www.flightradar24.com/data/flights/pc875"
+  },
+  {
+    "id": "trabzon-istanbul",
+    "label": "الرحلة الثانية",
+    "from": {
+      "city": "طرابزون",
+      "code": "TZX",
+      "lat": 40.995,
+      "lng": 39.7897
+    },
+    "to": {
+      "city": "إسطنبول",
+      "code": "SAW",
+      "lat": 40.8986,
+      "lng": 29.3092
+    },
+    "date": "2026-08-12",
+    "depart": "11:20",
+    "arrive": "13:20",
+    "duration": "2h 00m",
+    "airline": "AJet",
+    "flightNo": "VF3325",
+    "trackUrl": "https://www.flightradar24.com/data/flights/vf3325"
+  },
+  {
+    "id": "return",
+    "label": "رحلة العودة",
+    "from": {
+      "city": "إسطنبول",
+      "code": "SAW",
+      "lat": 40.8986,
+      "lng": 29.3092
+    },
+    "to": {
+      "city": "المدينة المنورة",
+      "code": "MED",
+      "lat": 24.5534,
+      "lng": 39.7051
+    },
+    "date": "2026-08-20",
+    "depart": "22:10",
+    "arrive": "01:35",
+    "duration": "3h 25m",
+    "airline": "AJet",
+    "flightNo": "VF205",
+    "trackUrl": "https://www.flightradar24.com/data/flights/vf205"
+  }
+]

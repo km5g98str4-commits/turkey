@@ -1,0 +1,85 @@
+[
+  {
+    "id": "medina",
+    "name": "المدينة المنورة",
+    "nameEn": "Madinah",
+    "code": "MED",
+    "type": "origin",
+    "lat": 24.5247,
+    "lng": 39.7051,
+    "theme": "dawn",
+    "blurb": "نقطة الانطلاق."
+  },
+  {
+    "id": "trabzon",
+    "name": "طرابزون",
+    "nameEn": "Trabzon",
+    "code": "TZX",
+    "type": "city",
+    "lat": 41.0027,
+    "lng": 39.7168,
+    "theme": "highland",
+    "blurb": "بوابة البحر الأسود، مدينة خضراء تطل على الساحل.",
+    "dates": { "in": "2026-08-06", "out": "2026-08-06", "note": "عبور" }
+  },
+  {
+    "id": "uzungol",
+    "name": "أوزنجول",
+    "nameEn": "Uzungöl",
+    "code": null,
+    "type": "city",
+    "lat": 40.6167,
+    "lng": 40.2925,
+    "theme": "highland",
+    "blurb": "بحيرة زمردية بين الجبال والضباب.",
+    "dates": { "in": "2026-08-06", "out": "2026-08-08", "nights": 2 }
+  },
+  {
+    "id": "ayder",
+    "name": "آيدر",
+    "nameEn": "Ayder",
+    "code": null,
+    "type": "city",
+    "lat": 40.9531,
+    "lng": 41.1064,
+    "theme": "fog",
+    "blurb": "هضبة الضباب والينابيع الحارة والغابات الكثيفة.",
+    "dates": { "in": "2026-08-08", "out": "2026-08-09", "nights": 1 }
+  },
+  {
+    "id": "hamsikoy",
+    "name": "همسكوي",
+    "nameEn": "Hamsiköy",
+    "code": null,
+    "type": "city",
+    "lat": 40.6833,
+    "lng": 39.4667,
+    "theme": "highland",
+    "blurb": "قرية جبلية شهيرة بالمهلبية والإطلالات الخضراء.",
+    "dates": { "in": "2026-08-09", "out": "2026-08-11", "nights": 2 }
+  },
+  {
+    "id": "trabzon2",
+    "name": "طرابزون",
+    "nameEn": "Trabzon",
+    "code": "TZX",
+    "type": "city",
+    "lat": 41.0027,
+    "lng": 39.7168,
+    "theme": "highland",
+    "blurb": "ليلة أخيرة قرب المطار قبل إسطنبول.",
+    "dates": { "in": "2026-08-11", "out": "2026-08-12", "nights": 1 }
+  },
+  {
+    "id": "istanbul",
+    "name": "إسطنبول",
+    "nameEn": "Istanbul",
+    "code": "SAW",
+    "type": "city",
+    "lat": 41.0082,
+    "lng": 28.9784,
+    "theme": "night",
+    "blurb": "حيث يلتقي البحران والقارتان تحت أضواء البوسفور.",
+    "dates": { "in": "2026-08-12", "out": "2026-08-20", "nights": 8 }
+  }
+]

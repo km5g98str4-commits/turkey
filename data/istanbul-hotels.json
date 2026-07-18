@@ -1,0 +1,32 @@
+[
+  {
+    "id": "marmara-taksim",
+    "name": "The Marmara Taksim",
+    "image": "assets/img/hotel-istanbul-1.jpg",
+    "rating": 8.4,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=The+Marmara+Taksim+Istanbul",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Marmara+Taksim+Istanbul",
+    "notes": "وسط تقسيم مباشرة — الأكثر مركزية وحيوية، مسبح على السطح وترام يوصّل السلطان أحمد. مثالي لو تبون كل شيء على مرمى مشي. (تأكدوا من السعر والتوفر لتواريخكم).",
+    "selected": false
+  },
+  {
+    "id": "hotel-sultania",
+    "name": "Hotel Sultania (السلطان أحمد)",
+    "image": "assets/img/hotel-istanbul-2.jpg",
+    "rating": 9.0,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=Hotel+Sultania+Sultanahmet+Istanbul",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel+Sultania+Sultanahmet+Istanbul",
+    "notes": "قلب المنطقة التاريخية — مشي إلى آيا صوفيا والمسجد الأزرق والبازار المصري. بوتيك هادئ وتقييمات ممتازة، الأنسب لو الأولوية للمعالم. (تأكدوا من السعر والتوفر).",
+    "selected": false
+  },
+  {
+    "id": "conrad-bosphorus",
+    "name": "Conrad Istanbul Bosphorus",
+    "image": "assets/img/hotel-istanbul-3.jpg",
+    "rating": 8.7,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=Conrad+Istanbul+Bosphorus",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Conrad+Istanbul+Bosphorus+Besiktas",
+    "notes": "بشكتاش المطلّة على البسفور — غرف واسعة ومسبح خارجي وخدمة فندق ٥ نجوم، الأنسب للعائلة اللي تبي راحة ورقي. أبعد شوي عن المعالم لكن قريب من الترام. (تأكدوا من السعر والتوفر).",
+    "selected": false
+  }
+]

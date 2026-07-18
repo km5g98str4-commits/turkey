@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>رحلة تركيا 2026 — Turkey Trip</title>
+  <meta name="description" content="رحلة تفاعلية إلى تركيا: طرابزون، أوزنجول، آيدر، همسكوي، وإسطنبول.">
+  <meta name="theme-color" content="#0a1a2f">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="locked" data-theme="night">
+
+  <a class="skip-link" href="#hero">تخطّي إلى المحتوى</a>
+
+  <!-- ================= Intro / Welcome ================= -->
+  <div id="intro">
+    <div class="glass card">
+      <div class="flag">🇹🇷</div>
+      <h1 id="introGreeting">أهلاً بك</h1>
+      <div id="introLines"></div>
+      <button class="btn btn-primary" id="introCta">ابدأ الرحلة</button>
+    </div>
+  </div>
+
+  <!-- ================= Atmosphere (fixed) ================= -->
+  <div id="atmosphere" aria-hidden="true">
+    <div class="layer" id="layer-sky"></div>
+    <div class="layer" id="layer-road"></div>
+    <div class="layer" id="layer-fog"></div>
+    <div class="layer" id="layer-night"></div>
+    <div id="skyPlane">✈️</div>
+    <div id="rain"></div>
+  </div>
+  <div id="roadLayer" aria-hidden="true">
+    <div class="road"></div>
+    <div class="lane"></div>
+    <div id="suv">🚙</div>
+  </div>
+
+  <!-- ================= Trip bar ================= -->
+  <div id="tripbar">
+    <div class="glass bar">
+      <div class="cell"><div class="k">الموقع الحالي</div><div class="v" id="tbCurrent">—</div></div>
+      <div class="cell"><div class="k">الوجهة التالية</div><div class="v" id="tbNext">—</div></div>
+      <div class="cell"><div class="k">المسافة المقطوعة</div><div class="v num" id="tbDist">—</div></div>
+      <div class="cell"><div class="k">الأيام المتبقية</div><div class="v" id="tbDays">—</div></div>
+    </div>
+  </div>
+
+  <div id="progress" aria-label="التنقّل بين الفصول"></div>
+
+  <main>
+    <!-- 1. HERO / GLOBE -->
+    <section class="chapter" id="hero" data-theme="dawn" data-atmos="sky" data-city="trabzon" data-title="البداية"
+             style="min-height:100vh">
+      <div id="globeWrap"></div>
+      <div class="hero-copy">
+        <h1>رحلة تركيا</h1>
+        <p class="data">2026 · MED → TZX → SAW → MED</p>
+      </div>
+    </section>
+
+    <!-- 2. COUNTDOWN -->
+    <section class="chapter center" id="countdown" data-theme="dawn" data-atmos="sky" data-title="العد التنازلي">
+      <div class="container">
+        <span class="eyebrow">حتى موعد الرحلة</span>
+        <h2>العد التنازلي بدأ</h2>
+        <div class="countdown" id="mainCountdown"></div>
+      </div>
+    </section>
+
+    <!-- 3. FLIGHT 1 -->
+    <section class="chapter" id="flight1" data-theme="dawn" data-atmos="sky" data-title="الرحلة الأولى">
+      <div class="container stack">
+        <div><span class="eyebrow">الرحلة الأولى · 6 أغسطس</span><h2>الإقلاع نحو البحر الأسود</h2></div>
+        <div id="flight1Mount"></div>
+      </div>
+    </section>
+
+    <!-- 4. ARRIVAL TRABZON -->
+    <section class="chapter center" id="trabzon-arrival" data-theme="highland" data-atmos="road" data-city="trabzon" data-title="طرابزون">
+      <div class="container">
+        <span class="welcome-pill reveal">🎉 Welcome to Trabzon</span>
+        <h2 class="reveal">طرابزون — بوابة الكارادنيز</h2>
+        <p class="lead reveal" style="margin-inline:auto">بمجرد وصول الطائرة، نستلم السيارة وننطلق مع التمرير نحو أوزنجول. الوصول المتوقع حوالي العاشرة صباحًا.</p>
+      </div>
+    </section>
+
+    <!-- 5. UZUNGÖL -->
+    <section class="chapter" id="uzungol" data-theme="highland" data-atmos="road" data-travel="true" data-city="uzungol" data-title="أوزنجول">
+      <div class="container stack">
+        <div class="city-head reveal"><h2>أوزنجول</h2><span class="dates">06 → 08 أغسطس</span></div>
+        <div id="uzungolHotel"></div>
+        <div><span class="eyebrow">ماذا نفعل هنا</span></div>
+        <div id="uzungolActs"></div>
+      </div>
+    </section>
+
+    <!-- 6. AYDER -->
+    <section class="chapter" id="ayder" data-theme="fog" data-atmos="fog" data-travel="true" data-city="ayder" data-title="آيدر">
+      <div class="container stack">
+        <div class="city-head reveal"><h2>آيدر</h2><span class="dates">08 → 09 أغسطس</span></div>
+        <p class="lead reveal">ضباب وغابات وينابيع حارة. الأجواء تتحوّل إلى المطر الخفيف.</p>
+        <div id="ayderHotel"></div>
+        <div><span class="eyebrow">ماذا نفعل هنا</span></div>
+        <div id="ayderActs"></div>
+      </div>
+    </section>
+
+    <!-- 7. HAMSİKÖY -->
+    <section class="chapter" id="hamsikoy" data-theme="highland" data-atmos="road" data-travel="true" data-city="hamsikoy" data-title="همسكوي">
+      <div class="container stack">
+        <div class="city-head reveal"><h2>همسكوي</h2><span class="dates">09 → 11 أغسطس</span></div>
+        <p class="lead reveal">قرية المهلبية والإطلالات الخضراء.</p>
+        <div id="hamsikoyHotel"></div>
+        <div><span class="eyebrow">أشهر الأماكن والمطاعم</span></div>
+        <div id="hamsikoyActs"></div>
+      </div>
+    </section>
+
+    <!-- 8. BACK TO TRABZON -->
+    <section class="chapter" id="trabzon2" data-theme="highland" data-atmos="road" data-travel="true" data-city="trabzon2" data-title="عودة لطرابزون">
+      <div class="container stack">
+        <div class="city-head reveal"><h2>عودة إلى طرابزون</h2><span class="dates">11 → 12 أغسطس</span></div>
+        <p class="lead reveal">عصر 11 أغسطس نعود إلى طرابزون لليلة أخيرة قرب المطار.</p>
+        <div id="trabzon2Hotel"></div>
+      </div>
+    </section>
+
+    <!-- 9. FLIGHT 2 -->
+    <section class="chapter" id="flight2" data-theme="dawn" data-atmos="sky" data-title="الرحلة الثانية">
+      <div class="container stack">
+        <div><span class="eyebrow">الرحلة الثانية · 12 أغسطس</span><h2>من طرابزون إلى إسطنبول</h2></div>
+        <div id="flight2Mount"></div>
+      </div>
+    </section>
+
+    <!-- 10. ISTANBUL ARRIVAL + HOTEL PICKER -->
+    <section class="chapter" id="istanbul-arrival" data-theme="night" data-atmos="night" data-city="istanbul" data-title="إسطنبول">
+      <div class="container stack">
+        <div class="center">
+          <span class="welcome-pill reveal">🌙 Welcome to Istanbul</span>
+          <h2 class="reveal">حيث يلتقي البحران</h2>
+          <p class="lead reveal" style="margin-inline:auto">البوسفور، الجسور، المآذن، وأضواء المدينة. الإقامة 12 → 20 أغسطس.</p>
+        </div>
+        <div><span class="eyebrow">Choose Istanbul Hotel</span><p class="note-inline">قارن الفنادق واعتمد واحدًا — يُحفظ محليًا بلا تعديل للكود.</p></div>
+        <div id="istanbulPicker"></div>
+      </div>
+    </section>
+
+    <!-- 11. ISTANBUL ACTIVITIES -->
+    <section class="chapter" id="istanbul-acts" data-theme="night" data-atmos="night" data-city="istanbul" data-title="أماكن إسطنبول">
+      <div class="container stack">
+        <div><span class="eyebrow">أكثر من 45 مكانًا ونشاطًا</span><h2>ماذا نفعل في إسطنبول</h2></div>
+        <div id="istanbulActs"></div>
+      </div>
+    </section>
+
+    <!-- 12. RETURN FLIGHT -->
+    <section class="chapter" id="return-flight" data-theme="night" data-atmos="sky" data-title="العودة">
+      <div class="container stack">
+        <div><span class="eyebrow">رحلة العودة · 20 أغسطس</span><h2>إلى المدينة المنورة</h2></div>
+        <div id="returnMount"></div>
+      </div>
+    </section>
+
+    <!-- 13. MAP -->
+    <section class="chapter" id="map-sec" data-theme="night" data-atmos="night" data-title="الخريطة">
+      <div class="container stack">
+        <div><span class="eyebrow">خريطة الرحلة</span><h2>كل المدن في مكان واحد</h2><p class="note-inline">اضغط أي مدينة لعرض الفندق والأنشطة.</p></div>
+        <div id="map"></div>
+      </div>
+    </section>
+
+    <!-- 14. WIDGETS -->
+    <section class="chapter" id="widgets-sec" data-theme="night" data-atmos="night" data-title="الطقس والمواقيت">
+      <div class="container stack">
+        <div><span class="eyebrow">معلومات مباشرة</span><h2>الطقس · الصلاة · العملة</h2></div>
+        <div class="widgets" id="widgetsMount"></div>
+      </div>
+    </section>
+
+    <!-- 15. PEOPLE -->
+    <section class="chapter" id="people-sec" data-theme="night" data-atmos="night" data-title="المسافرون">
+      <div class="container stack">
+        <div><span class="eyebrow">من معنا</span><h2>رفاق الرحلة</h2></div>
+        <div id="peopleMount"></div>
+      </div>
+    </section>
+
+    <!-- 16. TIMELINE -->
+    <section class="chapter" id="timeline-sec" data-theme="night" data-atmos="night" data-title="الفنادق">
+      <div class="container stack">
+        <div><span class="eyebrow">خط الإقامات</span><h2>كل الفنادق كخط زمني</h2></div>
+        <div id="timelineMount"></div>
+      </div>
+    </section>
+
+    <!-- 17. FILES -->
+    <section class="chapter" id="files-sec" data-theme="night" data-atmos="night" data-title="الملفات">
+      <div class="container stack">
+        <div><span class="eyebrow">مستندات الرحلة</span><h2>التذاكر والحجوزات</h2><p class="note-inline">تُحفظ في متصفحك فقط (بدون سيرفر). للمشاركة الجماعية، ارفعها على Google Drive وضع الرابط في الملاحظات.</p></div>
+        <div class="files-drop glass" id="filesDrop">📎 اسحب الملفات هنا أو اضغط للاختيار
+          <input type="file" id="filesInput" multiple hidden>
+        </div>
+        <div class="files-list" id="filesList"></div>
+      </div>
+    </section>
+
+    <!-- 18. GALLERY -->
+    <section class="chapter" id="gallery-sec" data-theme="night" data-atmos="night" data-title="الألبوم">
+      <div class="container stack">
+        <div><span class="eyebrow">ذكريات</span><h2>ألبوم الرحلة</h2><p class="note-inline">أضف صورك لاحقًا في مجلد assets/img لتتحول الصفحة إلى ألبوم.</p></div>
+        <div id="galleryMount"></div>
+      </div>
+    </section>
+
+    <!-- 19. END -->
+    <section class="chapter center" id="end" data-theme="night" data-atmos="night" data-title="النهاية">
+      <div class="container">
+        <h2 id="endTitle" class="reveal">انتهت رحلتنا…</h2>
+        <div id="endLines" class="reveal" style="opacity:.9"></div>
+        <div class="flag reveal" style="font-size:3rem;margin-top:1rem">🇹🇷 ❤️</div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <!-- ================= Libraries (CDN) ================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- ================= App modules ================= -->
+  <script src="js/data-loader.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/scroll-scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

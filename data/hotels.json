@@ -1,0 +1,58 @@
+[
+  {
+    "id": "deal-otel",
+    "cityId": "uzungol",
+    "city": "أوزنجول",
+    "name": "Deal Otel",
+    "image": "assets/img/hotel-uzungol.jpg",
+    "checkin": "2026-08-06",
+    "checkout": "2026-08-08",
+    "nights": 2,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=Deal+Otel+Uzung%C3%B6l+Trabzon",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Deal+Otel+Uzung%C3%B6l+Trabzon",
+    "navUrl": "https://www.google.com/maps/dir/?api=1&destination=Deal+Otel+Uzung%C3%B6l+Trabzon",
+    "notes": ""
+  },
+  {
+    "id": "nika-pansiyon",
+    "cityId": "ayder",
+    "city": "آيدر",
+    "name": "Nika Pansiyon",
+    "image": "assets/img/hotel-ayder.jpg",
+    "checkin": "2026-08-08",
+    "checkout": "2026-08-09",
+    "nights": 1,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=Nika+Pansiyon+Ayder+Rize",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nika+Pansiyon+Ayder+Rize",
+    "navUrl": "https://www.google.com/maps/dir/?api=1&destination=Nika+Pansiyon+Ayder+Rize",
+    "notes": ""
+  },
+  {
+    "id": "alya-teras",
+    "cityId": "hamsikoy",
+    "city": "همسكوي",
+    "name": "Alya Teras Otel",
+    "image": "assets/img/hotel-hamsikoy.jpg",
+    "checkin": "2026-08-09",
+    "checkout": "2026-08-11",
+    "nights": 2,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=Alya+Teras+Otel+Hamsik%C3%B6y+Trabzon",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alya+Teras+Otel+Hamsik%C3%B6y+Trabzon",
+    "navUrl": "https://www.google.com/maps/dir/?api=1&destination=Alya+Teras+Otel+Hamsik%C3%B6y+Trabzon",
+    "notes": ""
+  },
+  {
+    "id": "qzen-suit",
+    "cityId": "trabzon2",
+    "city": "طرابزون",
+    "name": "QZEN SUIT APART",
+    "image": "assets/img/hotel-trabzon.jpg",
+    "checkin": "2026-08-11",
+    "checkout": "2026-08-12",
+    "nights": 1,
+    "bookingUrl": "https://www.booking.com/searchresults.html?ss=QZEN+Suit+Apart+Trabzon",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=QZEN+Suit+Apart+Trabzon",
+    "navUrl": "https://www.google.com/maps/dir/?api=1&destination=QZEN+Suit+Apart+Trabzon",
+    "notes": "ليلة واحدة قرب المطار."
+  }
+]
